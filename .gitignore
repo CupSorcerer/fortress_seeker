@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────
+# 下界要塞寻找器 — .gitignore
+# 只保留项目源代码，忽略运行时和用户数据
+# ─────────────────────────────────────────────
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 编译缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# ── 用户数据（不纳入版本控制） ──
+
+# 用户的下界区块数据（体积大，用户自己放）
+nether_region_copy/
+
+# 外部工具（用户自行下载）
+tools/
+structure-finder.jar
+
+# 其他文件
+*.zip
+*.log
+DungeonCracker-master.zip
