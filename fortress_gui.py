@@ -133,6 +133,21 @@ class RoundedButton(tk.Canvas):
 
 
 class FortressGUI:
+    """下界要塞寻找器主界面。
+
+    架构概览:
+      - 左侧面板: 模式选择、参数输入、过滤条件
+      - 右侧面板: 结果表格 + 选中要塞详情
+
+    数据流:
+      用户输入 → _start_search() → 后台线程 _do_search()
+        → 种子模式: _search_by_seed() 调用 fortress_locator
+        → Region模式: _scan_region() 调用 fortress_seeker
+      → _display_results() 更新表格 → _on_select() 显示详情
+
+    线程安全: 搜索在 daemon 线程中执行，通过 root.after() 更新 UI。
+    """
+
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("下界要塞寻找器 — Nether Fortress Seeker")
@@ -226,6 +241,7 @@ class FortressGUI:
         style.configure('Separator.TSeparator', background=THEME['frame_border'])
 
     def _build_ui(self):
+        """构建主界面布局：顶部标题栏 + 左侧控制面板 + 右侧结果面板。"""
         # ── 顶部标题栏 ──
         header = tk.Frame(self.root, bg=THEME['bg'])
         header.pack(fill='x', padx=20, pady=(16, 6))
@@ -266,6 +282,7 @@ class FortressGUI:
         self._build_results_panel(right_inner)
 
     def _build_control_panel(self, parent):
+        """构建左侧控制面板：模式选择、种子参数、原点坐标、Region目录、过滤条件、搜索按钮。"""
         # ── 辅助函数：创建带标题的卡片 ──
         def make_card(parent, title):
             card = tk.Frame(parent, bg='#ffffff',
