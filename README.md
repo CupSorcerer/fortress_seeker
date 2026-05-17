@@ -1,4 +1,4 @@
-# ⛏ 下界要塞寻找器（Nether Fortress Seeker）
+# ⛏ 下界要塞搜寻器（Nether Fortress Seeker）
 
 > 查找适合做**凋零骷髅刷怪塔**的下界要塞——自动分析要塞的桥面交叉口数量、面积、群系等关键指标。
 
